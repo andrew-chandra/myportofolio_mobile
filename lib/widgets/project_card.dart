@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/education_form.dart';
+import 'package:myportofolio_mobile/screens/education_list_screen.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
@@ -32,6 +33,14 @@ class ItemCard extends StatelessWidget {
                 builder: (context) => const ProjectListScreen(),
               ),
             );
+          } else if (item.name == "Lihat Pendidikan") {
+            // Daftar pendidikan bersifat publik, tidak perlu login.
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const EducationListScreen(),
+              ),
+            );
           } else if (item.name == "Tambah Proyek") {
             // Lindungi aksi: minta login dulu kalau belum terautentikasi.
             if (!await ensureLoggedIn(context)) return;
@@ -41,13 +50,9 @@ class ItemCard extends StatelessWidget {
               MaterialPageRoute(builder: (context) => const ProjectFormPage()),
             );
           } else if (item.name == "Tambah Pendidikan") {
-            messenger
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(
-                  content: Text("Kamu telah menekan tombol ${item.name}!"),
-                ),
-              );
+            // Lindungi aksi: minta login dulu kalau belum terautentikasi.
+            if (!await ensureLoggedIn(context)) return;
+            if (!context.mounted) return;
             Navigator.push(
               context,
               MaterialPageRoute(
